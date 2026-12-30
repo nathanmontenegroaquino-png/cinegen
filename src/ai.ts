@@ -4,8 +4,12 @@ export type Kind = 'filme' | 'série';
 export type Scene = { id: number; title: string; description: string };
 
 // No celular físico, defina EXPO_PUBLIC_API_URL com o IP do seu computador (ex.: http://192.168.0.10:3000).
-export const API_URL =
+export let API_URL =
   process.env.EXPO_PUBLIC_API_URL ?? (Platform.OS === 'android' ? 'http://10.0.2.2:3000' : 'http://localhost:3000');
+
+export function setApiUrl(url: string) {
+  API_URL = url.trim().replace(/\/+$/, '');
+}
 
 async function post<T>(path: string, body: unknown): Promise<T> {
   const res = await fetch(`${API_URL}${path}`, {

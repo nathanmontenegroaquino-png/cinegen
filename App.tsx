@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useVideoPlayer, VideoView } from 'expo-video';
-import { generateScript, generateVideo, Kind, Scene } from './src/ai';
+import { API_URL, setApiUrl, generateScript, generateVideo, Kind, Scene } from './src/ai';
 
 export default function App() {
   const [kind, setKind] = useState<Kind>('filme');
@@ -21,6 +21,7 @@ export default function App() {
 
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
   const [error, setError] = useState('');
+  const [server, setServer] = useState(API_URL);
 
   async function run<T>(fn: () => Promise<T>, done: (v: T) => void) {
     setLoading(true);
@@ -45,6 +46,19 @@ export default function App() {
     <SafeAreaView style={s.container}>
       <StatusBar style="light" />
       <Text style={s.title}>🎬 CineGen</Text>
+
+      <TextInput
+        style={[s.input, { minHeight: 0, marginBottom: 12 }]}
+        placeholder="URL do servidor (https://...)"
+        placeholderTextColor="#888"
+        autoCapitalize="none"
+        autoCorrect={false}
+        value={server}
+        onChangeText={(v) => {
+          setServer(v);
+          setApiUrl(v);
+        }}
+      />
 
       <View style={s.row}>
         {(['filme', 'série'] as Kind[]).map((k) => (
