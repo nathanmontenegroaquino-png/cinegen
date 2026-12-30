@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       api_url:
-        description: URL do servidor (ex.: https://meu-servidor.com)
+        description: "URL do servidor (ex: https://meu-servidor.com)"
         default: http://10.0.2.2:3000
   push:
     branches: [main]
