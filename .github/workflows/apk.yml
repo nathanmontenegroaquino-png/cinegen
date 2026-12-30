@@ -1,0 +1,33 @@
+name: Build APK
+on:
+  workflow_dispatch:
+    inputs:
+      api_url:
+        description: URL do servidor (ex.: https://meu-servidor.com)
+        default: http://10.0.2.2:3000
+  push:
+    branches: [main]
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      EXPO_PUBLIC_API_URL: ${{ inputs.api_url || 'http://10.0.2.2:3000' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm ci
+      - run: npx expo prebuild --platform android --no-install
+      - run: ./gradlew assembleRelease --no-daemon
+        working-directory: android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cinegen-apk
+          path: android/app/build/outputs/apk/release/*.apk
